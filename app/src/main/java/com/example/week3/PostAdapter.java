@@ -12,13 +12,13 @@ import android.widget.TextView;
 import java.util.List;
 
 public class PostAdapter extends BaseAdapter {
+
     List<Post> postList;
     LayoutInflater inflater;
-
-    public PostAdapter(Activity activity, List<Post> postList) {
-       inflater = activity.getLayoutInflater();
-       this.postList = postList; }
-
+    public PostAdapter(Activity activity, List<Post> postList){
+        inflater = activity.getLayoutInflater();
+        this.postList = postList;
+    }
 
     @Override
     public int getCount() {
@@ -47,8 +47,7 @@ public class PostAdapter extends BaseAdapter {
         txtMessage.setText(post.getMessage());
         imgView.setImageBitmap(post.getImage());
         if(post.getLocation() != null){
-            txtLocation.setText(post.getLocation().getLatitude()
-                    + " " + post.getLocation().getLongitude());
+            txtLocation.setText(post.getLocation().getLatitude() + " " + post.getLocation().getLongitude());
         }
         return rowView;
     }
